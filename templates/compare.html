@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Compare Repositories | RepoLens{% endblock %}
+{% block content %}
+<div class="page-heading mb-4">
+  <span class="eyebrow">SIDE-BY-SIDE VIEW</span>
+  <h1 class="h2 fw-bold mt-2">Compare repositories</h1>
+  <p class="text-secondary">Enter between two and five public GitHub repositories.</p>
+</div>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="{{ url_for('compare') }}" class="content-card mb-4">
+  <div id="repository-fields" class="row g-3">
+    {% for repository in repositories %}
+    <div class="col-md-6 repository-field">
+      <label class="form-label" for="repository-{{ loop.index }}">Repository {{ loop.index }}</label>
+      <input class="form-control" id="repository-{{ loop.index }}" name="repositories" value="{{ repository }}" placeholder="owner/repository">
+    </div>
+    {% endfor %}
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button class="btn btn-outline-primary" type="button" id="add-repository">Add repository</button>
+    <button class="btn btn-primary" type="submit">Compare repositories</button>
+  </div>
+</form>
+{% if results %}
+<div class="content-card">
+  <div class="table-responsive">
+    <table class="table comparison-table align-middle mb-0">
+      <thead><tr><th scope="col">Metric</th>{% for result in results %}<th scope="col"><a href="{{ result.html_url }}" target="_blank" rel="noopener noreferrer">{{ result.full_name }}</a></th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Stars</th>{% for result in results %}<td>{{ "{:,}".format(result.stars|int) }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Forks</th>{% for result in results %}<td>{{ "{:,}".format(result.forks|int) }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Open issues</th>{% for result in results %}<td>{{ "{:,}".format(result.open_issues|int) }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Watchers</th>{% for result in results %}<td>{{ "{:,}".format(result.watchers|int) }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Languages</th>{% for result in results %}<td>{% if result.languages %}{% for language in result.languages %}<span class="language-chip">{{ language.name }} {{ language.percentage }}%</span>{% endfor %}{% else %}<span class="text-secondary">Unavailable</span>{% endif %}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

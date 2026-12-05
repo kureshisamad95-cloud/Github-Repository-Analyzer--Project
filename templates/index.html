@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Analyze a Repository | RepoLens{% endblock %}
+{% block content %}
+<section class="hero-panel text-center mx-auto">
+  <span class="eyebrow">PUBLIC REPOSITORY INSIGHTS</span>
+  <h1 class="display-5 fw-bold mt-3">Understand any GitHub repository.</h1>
+  <p class="lead text-secondary mt-3">Explore project activity, language mix, and contributors in one clear dashboard.</p>
+  {% if error %}<div class="alert alert-danger text-start mt-4" role="alert">{{ error }}</div>{% endif %}
+  <form class="search-form mt-4" action="{{ url_for('analyze') }}" method="post">
+    <label class="visually-hidden" for="repository">GitHub repository</label>
+    <input class="form-control form-control-lg" id="repository" name="repository" value="{{ repository or '' }}" placeholder="https://github.com/owner/repository" required>
+    <button class="btn btn-primary btn-lg" type="submit">Analyze repository</button>
+  </form>
+  <p class="form-hint mt-3 mb-0">Or enter a short name like <code>python/cpython</code></p>
+</section>
+<section class="row g-4 mt-5">
+  <div class="col-md-4"><div class="feature-card"><span class="feature-icon">01</span><h2>Repository metrics</h2><p>Stars, forks, issues, watchers, branch, dates, and license at a glance.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><span class="feature-icon">02</span><h2>Language profile</h2><p>See the language byte distribution as readable percentages.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><span class="feature-icon">03</span><h2>Compare projects</h2><p>Put two to five public repositories side by side.</p></div></div>
+</section>
+{% endblock %}

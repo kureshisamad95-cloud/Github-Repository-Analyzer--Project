@@ -1,0 +1,86 @@
+:root {
+  --navy: #101b33;
+  --navy-soft: #1c2a48;
+  --blue: #4263eb;
+  --ink: #17233b;
+  --muted: #748098;
+  --line: #e7ebf2;
+  --surface: #ffffff;
+  --background: #f5f7fb;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--background);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main { flex: 1; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: #304cc4; }
+.site-nav { background: var(--navy); }
+.navbar-brand { letter-spacing: -.04em; font-size: 1.35rem; }
+.navbar-brand span { color: #8fa5ff; }
+.nav-link { color: #d3dbed !important; }
+.nav-link:hover { color: #fff !important; }
+.site-footer { color: #a7b2c8; background: var(--navy); font-size: .9rem; }
+.hero-panel { max-width: 840px; padding: 3.5rem 1rem 2rem; }
+.eyebrow { color: var(--blue); font-size: .74rem; font-weight: 800; letter-spacing: .13em; }
+.hero-panel h1 { color: var(--navy); letter-spacing: -.045em; }
+.hero-panel .lead { max-width: 630px; margin-inline: auto; }
+.search-form { display: flex; gap: .75rem; max-width: 730px; margin-inline: auto; }
+.search-form .form-control { min-width: 0; border-color: #dce2ed; }
+.search-form .btn, .btn-primary { background: var(--blue); border-color: var(--blue); }
+.search-form .btn:hover, .btn-primary:hover { background: #304cc4; border-color: #304cc4; }
+.form-hint { color: var(--muted); font-size: .9rem; }
+.feature-card, .content-card, .about-panel {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 8px 26px rgb(22 39 74 / 4%);
+}
+.feature-icon { display: inline-flex; width: 2.4rem; height: 2.4rem; align-items: center; justify-content: center; margin-bottom: 1rem; border-radius: .75rem; color: var(--blue); background: #edf0ff; font-size: .8rem; font-weight: 800; }
+.feature-card h2 { font-size: 1.05rem; font-weight: 700; }
+.feature-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.back-link { font-size: .9rem; font-weight: 600; }
+.repo-title { color: var(--navy); }
+.repo-title:hover { color: var(--blue); }
+.collected-badge { align-self: flex-start; padding: .5rem .75rem; border-radius: 2rem; color: #53617b; background: #e9edf5; font-size: .8rem; }
+.repo-description { max-width: 850px; color: #55627a; }
+.stat-card { display: flex; flex-direction: column; min-height: 115px; justify-content: center; padding: 1.25rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
+.stat-card span { color: var(--muted); font-size: .87rem; }
+.stat-card strong { margin-top: .25rem; color: var(--navy); font-size: 1.7rem; }
+.section-title { margin-bottom: 1.25rem; color: var(--navy); font-size: 1.05rem; font-weight: 750; }
+.details-list { margin: 0; }
+.details-list > div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.details-list > div:last-child { border-bottom: 0; }
+.details-list dt { color: var(--muted); font-weight: 500; }
+.details-list dd { margin: 0; text-align: right; font-weight: 600; }
+.language-row + .language-row { margin-top: 1rem; }
+.language-row .progress { height: .55rem; background: #edf0f6; }
+.language-row .progress-bar { border-radius: 1rem; background: linear-gradient(90deg, #4263eb, #7890ff); }
+.contributor-table th, .comparison-table th { color: #66738b; font-size: .84rem; font-weight: 650; }
+.contributor-table td, .comparison-table td { color: var(--ink); }
+.avatar { width: 2.2rem; height: 2.2rem; border-radius: 50%; object-fit: cover; background: #edf0f6; }
+.page-heading h1 { color: var(--navy); }
+.comparison-table { min-width: 600px; }
+.comparison-table th:first-child { min-width: 115px; }
+.language-chip { display: inline-block; margin: .15rem; padding: .3rem .5rem; border-radius: 1rem; color: #42517a; background: #edf0ff; font-size: .76rem; white-space: nowrap; }
+.about-panel { max-width: 850px; height: auto; margin: 0 auto; padding: 2.25rem; }
+.about-panel h1, .about-panel h2 { color: var(--navy); }
+
+@media (max-width: 575.98px) {
+  main.container { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+  .hero-panel { padding-top: 2rem; }
+  .hero-panel h1 { font-size: 2.15rem; }
+  .search-form { flex-direction: column; }
+  .search-form .btn { width: 100%; }
+  .content-card, .feature-card { padding: 1.1rem; }
+  .about-panel { padding: 1.4rem; }
+  .collected-badge { font-size: .74rem; }
+}

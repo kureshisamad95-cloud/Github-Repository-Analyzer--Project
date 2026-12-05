@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ result.full_name }} | RepoLens{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mb-4">
+  <div>
+    <a class="back-link" href="{{ url_for('index') }}">← Analyze another</a>
+    <h1 class="h2 fw-bold mt-3 mb-1"><a class="repo-title" href="{{ result.html_url }}" target="_blank" rel="noopener noreferrer">{{ result.full_name }}</a></h1>
+    <p class="text-secondary mb-0">Owned by <a href="{{ result.owner_url }}" target="_blank" rel="noopener noreferrer">{{ result.owner }}</a></p>
+  </div>
+  <span class="collected-badge">Collected {{ result.collected_at }}</span>
+</div>
+{% if result.description %}<p class="repo-description mb-4">{{ result.description }}</p>{% endif %}
+{% for warning in result.warnings %}
+  <div class="alert alert-warning" role="alert">{{ warning }}</div>
+{% endfor %}
+<section class="row g-3 mb-4">
+  {% for label, value in [('Stars', result.stars), ('Forks', result.forks), ('Open issues', result.open_issues), ('Watchers', result.watchers)] %}
+  <div class="col-6 col-lg-3"><article class="stat-card"><span>{{ label }}</span><strong>{{ "{:,}".format(value|int) }}</strong></article></div>
+  {% endfor %}
+</section>
+<div class="row g-4">
+  <section class="col-lg-5">
+    <div class="content-card h-100">
+      <h2 class="section-title">Repository details</h2>
+      <dl class="details-list">
+        <div><dt>Default branch</dt><dd>{{ result.default_branch }}</dd></div>
+        <div><dt>Created</dt><dd>{{ result.created_at[:10] if result.created_at != 'Not available' else result.created_at }}</dd></div>
+        <div><dt>Last updated</dt><dd>{{ result.updated_at[:10] if result.updated_at != 'Not available' else result.updated_at }}</dd></div>
+        <div><dt>License</dt><dd>{{ result.license }}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="col-lg-7">
+    <div class="content-card h-100">
+      <h2 class="section-title">Language distribution</h2>
+      {% if result.languages %}
+        {% for language in result.languages %}
+        <div class="language-row">
+          <div class="d-flex justify-content-between mb-1"><span>{{ language.name }}</span><span>{{ language.percentage }}%</span></div>
+          <div class="progress" role="progressbar" aria-label="{{ language.name }} share" aria-valuenow="{{ language.percentage }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: {{ language.percentage }}%"></div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}<p class="text-secondary mb-0">No language data is available.</p>{% endif %}
+    </div>
+  </section>
+</div>
+<section class="content-card mt-4">
+  <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3">
+    <h2 class="section-title mb-0">Contributors</h2>
+    <span class="text-secondary small">{{ result.contributors|length }} shown</span>
+  </div>
+  <p class="text-secondary small">{{ result.contributors_note }}</p>
+  {% if result.contributors %}
+  <div class="table-responsive">
+    <table class="table contributor-table align-middle mb-0">
+      <thead><tr><th scope="col">Contributor</th><th scope="col">Contributions</th><th scope="col">Profile</th></tr></thead>
+      <tbody>{% for contributor in result.contributors %}
+        <tr>
+          <td><div class="d-flex align-items-center gap-3">
+            {% if contributor.avatar_url %}<img class="avatar" src="{{ contributor.avatar_url }}" alt="" loading="lazy">{% endif %}
+            <span class="fw-semibold">{{ contributor.login }}</span>
+          </div></td>
+          <td>{{ "{:,}".format(contributor.contributions|int) }}</td>
+          <td><a href="{{ contributor.html_url }}" target="_blank" rel="noopener noreferrer">View profile</a></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<p class="text-secondary mb-0">Contributor information is not available for this repository.</p>{% endif %}
+</section>
+{% endblock %}

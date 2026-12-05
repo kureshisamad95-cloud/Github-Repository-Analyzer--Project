@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}About | RepoLens{% endblock %}
+{% block content %}
+<section class="about-panel">
+  <span class="eyebrow">ABOUT THIS PROJECT</span>
+  <h1 class="h2 fw-bold mt-2">A simple window into public repositories.</h1>
+  <p class="text-secondary mt-3">GitHub Repository Analyzer is an educational Python internship project by Samad Shabirbhai Kureshi (Enrollment: 2410040515). It demonstrates a Flask web application, HTTP requests, JSON handling, input validation, testing, and optional SQLite caching.</p>
+  <h2 class="h5 mt-4">How data is collected</h2>
+  <p class="text-secondary">The application requests repository, language, and contributor data directly from GitHub's official REST API. It does not scrape web pages. Public data is subject to GitHub's API limits and response availability.</p>
+  <h2 class="h5 mt-4">Metric note</h2>
+  <p class="text-secondary mb-0">GitHub's open issues count includes open pull requests. The watchers figure uses the notification subscribers count when available. Contributors are limited to the first API page (up to 100).</p>
+</section>
+{% endblock %}
